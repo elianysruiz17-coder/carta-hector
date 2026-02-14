@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Héctor 💌</title>
+
+<style>
+body{
+    margin:0;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+}
+.carta{
+    background:white;
+    padding:40px;
+    width:85%;
+    max-width:500px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    overflow-y:auto;
+    max-height:90vh;
+}
+h1{
+    color:#ff4d6d;
+}
+p{
+    color:#444;
+    line-height:1.6;
+    font-size:14px;
+}
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    background:#ff4d6d;
+    color:white;
+    border-radius:15px;
+    cursor:pointer;
+}
+button:hover{
+    background:#ff1e4d;
+}
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:fall 5s linear infinite;
+}
+@keyframes fall{
+    0%{top:-10%;opacity:1;}
+    100%{top:110%;opacity:0;}
+}
+.mensaje-cancion{
+    margin-top:20px;
+    font-weight:bold;
+    color:#ff4d6d;
+}
+iframe{
+    margin-top:10px;
+    border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+<h1>Héctor, amor, esto es para ti 💖</h1>
+
+<p>
+Hola, amorcitoo, quería escribirte una cartita digital para preguntarte, amor, ¿Quieres ser mi San Valentín?<br><br>
+
+Es el primero que pasaré, y mejor si es a tu ladito yy estamos a nadita de cumplir 3 meses juntitos, amor. El 14 de febrero me gustaría que la pasemos increíble, juguemos y hablemos en el día, saber que podré tener a alguien con el cual pueda sentirme yo misma, me hace sentir la niña más afortunada del universo entero y estaré junto a ti, eres la mejor persona que he conocido, vida, me haces sentir tan apreciada y amada, gracias a ti me siento feliz.<br><br>
+
+Usted, amor, es mi musa en todo sentido, Héctor, quiero incluirte en todo lo que tenga que ver con mi vida, tú eres la mejor parte de ella, usted es el hombre de mis sueños, el hombre con el cuál lo quiero y lo necesito todo, quiero estar a tu lado toda mi vida, quiero que nuestro amor sea más fuerte que cualquier problema.<br><br>
+
+Gracias por estar para mí, consentirme y corregirme, por darme el amor y cariño más lindo que pude pedir, eres lo que siempre anhelé, eres mi novio, mi mejor amigo y el amor de mi vida, gracias por ser tan único, amor, te adoro 💞
+</p>
+
+<div class="mensaje-cancion">
+Esta canción me hace derretir de amor por ti 🥺💗
+</div>
+
+<button onclick="mostrarMusica()">Reproducir nuestra canción 🎵</button>
+
+<div id="musica"></div>
+
+</div>
+
+<script>
+function mostrarMusica(){
+    document.getElementById("musica").innerHTML = `
+    <iframe width="100%" height="200"
+    src="https://www.youtube.com/embed/VIDEO_ID_AQUI?autoplay=1"
+    allow="autoplay">
+    </iframe>`;
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = Math.random()*3+2 + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},5000);
+}
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
